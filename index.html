@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Task Dashboard</title>
+  <link rel="stylesheet" href="theme-layout.css" />
+</head>
+
+<body>
+
+  <!-- Primary Panel -->
+  <div class="primary-panel" id="primaryPanel">
+    <div class="menu-btn" onclick="togglePrimary()">☰</div>
+
+    <div class="primary-panel-content">
+      <p>Menu</p>
+      <div class="folder" onclick="toggleTheme()">🌙 Theme</div>
+    </div>
+  </div>
+
+
+  <!-- Secondary Panel -->
+  <div class="secondary-panel" id="secondaryPanel">
+    <div class="menu-btn" onclick="toggleSecondary()">⇔</div>
+
+    <button onclick="addTask()" class="add-task-button">
+      + Add Task
+    </button>
+
+    <input type="text" class="search" placeholder="Search tasks..." oninput="searchTasks(this.value)" />
+
+    <div class="folder" onclick="loadTasks('All')">All Tasks</div>
+    <div class="folder" onclick="loadTasks('Today')">Today</div>
+    <div class="folder" onclick="loadTasks('Upcoming')">Upcoming</div>
+    <div class="folder" onclick="loadTasks('Completed')">Completed</div>
+  </div>
+
+  <div class="secondary-handle" onclick="toggleSecondary()">⇔</div>
+
+  <!-- Right Panel -->
+  <div class="right-panel" id="taskPanel">
+    <button class="mobile-back" onclick="openSecondary()">☰ Menu</button>
+    <button class="mobile-theme-btn" onclick="toggleTheme()">🌙 Theme</button>
+
+
+    <h2>Tasks</h2>
+    <div class="task">Select a folder to view tasks</div>
+    <section class="task-section">
+  <h3 class="task-section-title">Today’s Tasks</h3>
+
+  <div class="task-row">
+    <span class="task-title">Testing Workmate UI, it should have minimalistic UI</span>
+    <span class="task-status completed-early">Completed Early</span>
+    <span class="task-date">26/Jun/20 6:57 PM</span>
+    <span class="task-avatar"></span>
+    <span class="task-id">Tk-123</span>
+    <span class="task-action up"></span>
+  </div>
+
+  <div class="task-row">
+    <span class="task-title">Go and collect the doc from the client location</span>
+    <span class="task-status work-progress">Work in Progress</span>
+    <span class="task-date">26/Jun/20 6:57 PM</span>
+    <span class="task-avatar"></span>
+    <span class="task-id">Tk-123</span>
+    <span class="task-action down"></span>
+  </div>
+</section>
+
+
+<section class="task-section">
+  <h3 class="task-section-title">Upcoming Tasks</h3>
+
+  <div class="task-row">
+    <span class="task-title">Testing Workmate UI, it should have minimalistic UI</span>
+    <span class="task-status assigned">Assigned</span>
+    <span class="task-date">27/Jun/20 10:30 AM</span>
+    <span class="task-avatar"></span>
+    <span class="task-id">Tk-128</span>
+    <span class="task-action up"></span>
+  </div>
+</section>
+
+
+<section class="task-section">
+  <h3 class="task-section-title">Completed Tasks</h3>
+
+  <div class="task-row">
+    <span class="task-title">Testing Workmate UI, it should have minimalistic UI</span>
+    <span class="task-status completed">Completed</span>
+    <span class="task-date">25/Jun/20 4:15 PM</span>
+    <span class="task-avatar"></span>
+    <span class="task-id">Tk-101</span>
+    <span class="task-action up"></span>
+  </div>
+</section>
+
+  </div>
+
+  <!-- Category Popup -->
+  <div id="categoryPopup" class="category-popup">
+    <div class="category-popup-content">
+      <p class="category-popup-title">Select category</p>
+
+      <select id="categoryDropdown" class="category-select">
+        <option value="Today">Today</option>
+        <option value="Upcoming">Upcoming</option>
+        <option value="Completed">Completed</option>
+      </select>
+
+      <button onclick="saveTask()" class="category-save-button">
+        Add
+      </button>
+    </div>
+  </div>
+
+  <script src="task-dashboard.js"></script>
+</body>
+
+</html>
